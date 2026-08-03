@@ -1,0 +1,32 @@
+<%- include('partials/header', { title: 'PawIntel AI Portal - Home', currentPath: '/' }) %>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Perfect <span class="highlight">Canine Companion</span></h1>
+            <p>Experience the future of pet care with our AI-driven breed identification, personalized recommendations, and smart chatbot assistance.</p>
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="e.g. Friendly dogs for small apartments...">
+                <button class="btn-search">Ask AI</button>
+            </div>
+        </div>
+        <div class="hero-graphics">
+            <!-- Glassmorphic floating cards -->
+            <div class="floating-card card-1">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Beagle">
+                <div class="card-info">
+                    <h4>Beagle</h4>
+                    <p>98% Match</p>
+                </div>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fa-solid fa-robot"></i>
+                <div class="card-info">
+                    <h4>AI PawBot</h4>
+                    <p>Online now</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<%- include('partials/footer') %>
