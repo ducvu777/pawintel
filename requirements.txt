@@ -1,0 +1,33 @@
+PawIntel AI Portal - Project Requirements
+
+=========================================
+1. HARDWARE REQUIREMENTS
+=========================================
+- Processor (CPU): Minimum Core i3 (or equivalent), recommended Core i5/i7
+- Memory (RAM): Minimum 4GB, recommended 8GB or higher
+- Storage: At least 500MB of free disk space
+
+=========================================
+2. SOFTWARE REQUIREMENTS
+=========================================
+- Operating System: Windows 10/11, macOS, or Linux
+- Runtime Environment: Node.js (v16.0.0 or higher recommended)
+- Database Server: MySQL Server 8.0+
+- Package Manager: npm or yarn
+- Web Browser: Any modern web browser (Chrome, Edge, Firefox, Safari)
+- Code Editor: Visual Studio Code (recommended)
+
+=========================================
+3. NPM MODULES (DEPENDENCIES)
+=========================================
+Backend (Root folder / server):
+- express: Web framework for Node.js
+- mysql2: MySQL client for connecting to the database
+- dotenv: For loading environment variables
+- cors: For Cross-Origin Resource Sharing
+
+Frontend (client/ folder):
+- react: Core React library
+- react-dom: React library for DOM
+- react-router-dom: Handling SPA routing
+- vite: Frontend build tool and development server

@@ -11,11 +11,38 @@ PawIntel is a modern, AI-driven web application designed to help users identify 
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: HTML5, CSS3 (Glassmorphism UI), Vanilla JavaScript, EJS (Embedded JavaScript templating).
+- **Frontend**: ReactJS (Vite), React Router, CSS3 (Glassmorphism UI).
 - **Backend**: Node.js, Express.js.
 - **Database**: MySQL 8.0 (mysql2 connection pool).
-- **APIs**: Dog CEO API (for dynamic imagery), Custom internal APIs.
+- **APIs**: Dog CEO API (for dynamic imagery), Custom internal REST APIs.
 
+## 💻 Hardware & Software Requirements
+
+### Hardware Requirements
+- **Processor (CPU)**: Minimum Core i3 (or equivalent), recommended Core i5/i7 for smooth development.
+- **Memory (RAM)**: Minimum 4GB, recommended 8GB or higher.
+- **Storage**: At least 500MB of free disk space.
+
+### Software Requirements
+- **Operating System**: Windows 10/11, macOS, or Linux.
+- **Runtime Environment**: Node.js (v16.0.0 or higher recommended).
+- **Database Server**: MySQL Server 8.0+ and MySQL Workbench.
+- **Code Editor**: Visual Studio Code (recommended).
+
+## 📦 Required Modules (Dependencies)
+
+Before running the project, you must install the required Node.js modules.
+
+**Backend Modules (Root folder):**
+- `express`: Web framework for Node.js
+- `mysql2`: MySQL client for Node.js with Promise support
+- `dotenv`: Loads environment variables from `.env` file
+- `cors`: Allows Cross-Origin Resource Sharing
+
+**Frontend Modules (client/ folder):**
+- `react`, `react-dom`: Core React libraries
+- `react-router-dom`: Routing for the Single Page Application
+- `vite`: Fast frontend build tool
 ## ⚙️ Installation & Setup
 
 1. **Clone the repository** (or navigate to the project directory).
