@@ -14,10 +14,27 @@ CREATE TABLE IF NOT EXISTS breeds (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 3. Thêm một số dữ liệu mẫu (để bạn có thể thấy nó hoạt động)
+-- 3. Thêm dữ liệu mẫu 20 giống chó
 INSERT INTO breeds (name, origin, behavior, life_expectancy)
 VALUES 
     ('Golden Retriever', 'Scotland', 'Intelligent, friendly, and devoted', '10-12 years'),
-    ('Siberian Husky', 'Siberia', 'Outgoing, mischievous, loyal', '12-14 years'),
-    ('Pug', 'China', 'Charming, mischievous, loving', '13-15 years')
+    ('Husky', 'Siberia', 'Outgoing, mischievous, loyal', '12-14 years'),
+    ('Pug', 'China', 'Charming, mischievous, loving', '13-15 years'),
+    ('Beagle', 'England', 'Merry, friendly, curious', '10-15 years'),
+    ('French Bulldog', 'France', 'Adaptable, playful, smart', '10-12 years'),
+    ('Boxer', 'Germany', 'Fun-loving, active, loyal', '10-12 years'),
+    ('Shiba', 'Japan', 'Alert, active, attentive', '13-16 years'),
+    ('Akita', 'Japan', 'Courageous, dignified, profoundly loyal', '10-13 years'),
+    ('Pomeranian', 'Germany', 'Inquisitive, bold, lively', '12-16 years'),
+    ('Chihuahua', 'Mexico', 'Charming, graceful, sassy', '14-16 years'),
+    ('Doberman', 'Germany', 'Loyal, fearless, alert', '10-12 years'),
+    ('Rottweiler', 'Germany', 'Loyal, loving, confident', '9-10 years'),
+    ('Samoyed', 'Russia', 'Adaptable, friendly, gentle', '12-14 years'),
+    ('Cardigan Corgi', 'Wales', 'Affectionate, loyal, smart', '12-15 years'),
+    ('Miniature Poodle', 'Germany', 'Active, proud, very smart', '10-18 years'),
+    ('Standard Poodle', 'Germany', 'Active, proud, very smart', '10-18 years'),
+    ('English Setter', 'England', 'Friendly, merry, mellow', '12-15 years'),
+    ('Irish Setter', 'Ireland', 'Active, aristocratic, sweet-tempered', '12-15 years'),
+    ('Blood Hound', 'Belgium', 'Independent, inquisitive, affectionate', '10-12 years'),
+    ('Afghan Hound', 'Afghanistan', 'Independent, sweet, silly', '12-15 years')
 ON DUPLICATE KEY UPDATE name=name; -- Tránh lỗi nếu chạy lại script
