@@ -159,12 +159,31 @@ app.post('/api/scan', upload.single('image'), async (req, res) => {
             }
         ];
 
-        const prompt = "Identify the dog breed in this image. Respond with ONLY the exact name of the breed, nothing else.";
+        const prompt = `Identify the dog breed in this image. Respond ONLY with a valid JSON object (no markdown, no backticks) containing exactly these 6 keys: 
+        "breedName" (string), 
+        "countryOfOrigin" (string), 
+        "behavior" (string), 
+        "lifeExpectancy" (string), 
+        "temperament" (string), 
+        "careRequirements" (string). 
+        If the image is not a dog, return "Not a dog" for all fields.`;
+        
         const result = await model.generateContent([prompt, ...imageParts]);
         const response = await result.response;
-        const breedName = response.text().trim() || "Unknown Breed";
+        const textResponse = response.text().trim();
+        
+        // Strip markdown backticks if Gemini still sends them
+        const jsonStr = textResponse.replace(/^```json\s*/i, '').replace(/\s*```$/i, '');
+        
+        let breedData = {};
+        try {
+            breedData = JSON.parse(jsonStr);
+        } catch (e) {
+            console.error("JSON parse error:", jsonStr);
+            breedData = { breedName: "Unknown Breed (AI Error)" };
+        }
 
-        res.json({ breed: breedName });
+        res.json(breedData);
     } catch (error) {
         console.error('Error in /api/scan:', error);
         res.status(500).json({ error: 'Failed to scan image' });

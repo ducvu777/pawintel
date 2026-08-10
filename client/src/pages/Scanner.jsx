@@ -39,9 +39,9 @@ const Scanner = () => {
             const data = await res.json();
             
             if (res.ok) {
-                setResult(data.breed);
+                setResult(data);
             } else {
-                setResult('Error identifying image.');
+                setResult({ breedName: 'Error identifying image.' });
             }
         } catch (error) {
             setResult('Error connecting to server.');
@@ -99,13 +99,19 @@ const Scanner = () => {
                 </div>
                 
                 <button className="btn-primary btn-full-width" onClick={handleUploadClick} disabled={loading}>
-                    {loading ? 'Analyzing...' : 'Identify my dog'}
+                    {loading ? <><i className="fa-solid fa-circle-notch fa-spin"></i> Analyzing image...</> : 'Identify my dog'}
                 </button>
                 
                 {result && (
-                    <div style={{marginTop: '20px', padding: '15px', background: 'rgba(255,255,255,0.1)', borderRadius: '12px', border: '1px solid var(--primary)'}}>
-                        <h4 style={{margin: 0, color: 'var(--primary)'}}>AI Analysis Result:</h4>
-                        <p style={{fontSize: '1.2rem', margin: '10px 0 0 0', fontWeight: 'bold'}}>{result}</p>
+                    <div style={{marginTop: '30px', padding: '20px', background: 'rgba(255,255,255,0.05)', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', animation: 'fadeIn 0.5s ease-in-out'}}>
+                        <h3 style={{margin: '0 0 15px 0', color: 'var(--primary)', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '10px'}}>{result.breedName}</h3>
+                        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', fontSize: '0.9rem', lineHeight: '1.4'}}>
+                            <div><i className="fa-solid fa-earth-americas" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Origin:</strong> <br/>{result.countryOfOrigin || 'N/A'}</div>
+                            <div><i className="fa-solid fa-heart-pulse" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Life:</strong> <br/>{result.lifeExpectancy || 'N/A'}</div>
+                            <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-masks-theater" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Behavior:</strong> <br/>{result.behavior || 'N/A'}</div>
+                            <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-brain" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Temperament:</strong> <br/>{result.temperament || 'N/A'}</div>
+                            <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-hand-holding-heart" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Care:</strong> <br/>{result.careRequirements || 'N/A'}</div>
+                        </div>
                     </div>
                 )}
                 
