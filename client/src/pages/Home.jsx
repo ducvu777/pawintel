@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const Home = () => {
+    const { t } = useTranslation();
+
     return (
         <header id="home" className="hero-section">
             {/* Ambient Background Glows */}
@@ -11,33 +14,33 @@ const Home = () => {
                 <div className="hero-text-content">
                     <div className="badge-pill">
                         <span className="badge-dot"></span>
-                        PawIntel AI v2.0 is live
+                        {t('home.badge')}
                     </div>
                     
                     <h1 className="hero-title">
-                        Discover Your Perfect <br/>
-                        <span className="text-gradient">Canine Companion</span>
+                        {t('home.title1')} <br/>
+                        <span className="text-gradient">{t('home.title2')}</span>
                     </h1>
                     
                     <p className="hero-description">
-                        Experience the future of pet care. Upload a photo for instant AI breed identification, get personalized recommendations, and chat with our smart veterinary assistant.
+                        {t('home.desc')}
                     </p>
                     
                     <div className="hero-search-wrapper">
                         <div className="search-bar-premium">
                             <i className="fa-solid fa-wand-magic-sparkles text-gradient"></i>
-                            <input type="text" placeholder="e.g., 'Friendly dogs for small apartments...'" />
+                            <input type="text" placeholder={t('home.placeholder')} />
                             <button className="btn-search-premium">
-                                Ask AI <i className="fa-solid fa-arrow-right"></i>
+                                {t('home.ask_ai')} <i className="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                     </div>
                     
                     <div className="quick-actions">
-                        <span>Popular:</span>
-                        <Link to="/scanner" className="action-tag">AI Scanner</Link>
-                        <Link to="/encyclopedia" className="action-tag">Breed Guide</Link>
-                        <Link to="/vet-locator" className="action-tag">Find Vets</Link>
+                        <span>{t('home.popular')}</span>
+                        <Link to="/scanner" className="action-tag">{t('home.breed_guide')}</Link>
+                        <Link to="/encyclopedia" className="action-tag">{t('home.breed_guide')}</Link>
+                        <Link to="/vet" className="action-tag">{t('home.find_vets')}</Link>
                     </div>
                 </div>
 
@@ -62,8 +65,8 @@ const Home = () => {
                                 <i className="fa-solid fa-check"></i>
                             </div>
                             <div className="premium-card-info">
-                                <h4>Breed Identified</h4>
-                                <p style={{ whiteSpace: 'nowrap' }}>Golden Retriever • 99.2% Match</p>
+                                <h4>{t('home.identified')}</h4>
+                                <p style={{ whiteSpace: 'nowrap' }}>{t('home.match')}</p>
                             </div>
                         </div>
 
@@ -72,8 +75,8 @@ const Home = () => {
                                 <i className="fa-solid fa-robot"></i>
                             </div>
                             <div className="premium-card-info">
-                                <h4>PawBot Assistant</h4>
-                                <p className="status-online">Online & Ready</p>
+                                <h4>{t('home.assistant')}</h4>
+                                <p className="status-online">{t('home.online')}</p>
                             </div>
                         </div>
                     </div>

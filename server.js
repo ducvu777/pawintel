@@ -111,9 +111,11 @@ const GROQ_API_KEY = process.env.GROQ_API_KEY;
 
 app.post('/api/chat', async (req, res) => {
     try {
-        const { message } = req.body;
+        const { message, language } = req.body;
         if (!message) return res.status(400).json({ error: 'Message is required' });
         if (!GROQ_API_KEY) return res.status(500).json({ error: 'Missing GROQ_API_KEY in .env' });
+
+        const langText = language === 'vi' ? 'in Vietnamese' : 'in English';
 
         const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
             method: "POST",
@@ -124,7 +126,7 @@ app.post('/api/chat', async (req, res) => {
             body: JSON.stringify({
                 model: "llama-3.3-70b-versatile",
                 messages: [
-                    { role: "system", content: "You are PawBot, a friendly and knowledgeable AI assistant for a dog-lover website. Answer briefly and enthusiastically." },
+                    { role: "system", content: `You are PawBot, a helpful AI assistant for a dog-lover website. Answer directly and get straight to the point without unnecessary conversational filler. Use ${langText}.` },
                     { role: "user", content: message }
                 ]
             })

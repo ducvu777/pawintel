@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS pawintel_db;
 USE pawintel_db;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
@@ -9,7 +9,7 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE breeds (
+CREATE TABLE IF NOT EXISTS breeds (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     country_of_origin VARCHAR(100),
@@ -21,7 +21,7 @@ CREATE TABLE breeds (
     size_category ENUM('Small', 'Medium', 'Large', 'Giant')
 );
 
-CREATE TABLE user_dogs (
+CREATE TABLE IF NOT EXISTS user_dogs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
     name VARCHAR(100) NOT NULL,
@@ -33,7 +33,7 @@ CREATE TABLE user_dogs (
     FOREIGN KEY (breed_id) REFERENCES breeds(id) ON DELETE SET NULL
 );
 
-CREATE TABLE ai_chat_history (
+CREATE TABLE IF NOT EXISTS ai_chat_history (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NULL,
     user_query TEXT NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE ai_chat_history (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE search_analytics (
+CREATE TABLE IF NOT EXISTS search_analytics (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NULL,
     search_query VARCHAR(255) NOT NULL,
@@ -50,7 +50,7 @@ CREATE TABLE search_analytics (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE clinics (
+CREATE TABLE IF NOT EXISTS clinics (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     latitude DECIMAL(10, 8),

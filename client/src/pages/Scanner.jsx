@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const Scanner = () => {
     const fileInputRef = useRef(null);
     const [isDragging, setIsDragging] = useState(false);
-
     const [result, setResult] = useState(null);
     const [loading, setLoading] = useState(false);
+    const { t } = useTranslation();
 
     const handleUploadClick = () => {
         if (fileInputRef.current) {
@@ -41,10 +42,10 @@ const Scanner = () => {
             if (res.ok) {
                 setResult(data);
             } else {
-                setResult({ breedName: 'Error identifying image.' });
+                setResult({ breedName: t('scanner.error_identifying') });
             }
         } catch (error) {
-            setResult('Error connecting to server.');
+            setResult({ breedName: t('scanner.error_connecting') });
         } finally {
             setLoading(false);
         }
@@ -69,8 +70,8 @@ const Scanner = () => {
         <section id="scanner" className="scanner-split-section" style={{paddingTop: '100px', minHeight: '80vh'}}>
             <div className="scanner-left">
                 <div className="mb-8">
-                    <h2 className="scanner-title">What breed is <span className="highlight">my dog?</span></h2>
-                    <p className="scanner-desc">Upload a photo and our AI compares your dog against 120 breeds, taking only a few seconds.</p>
+                    <h2 className="scanner-title">{t('scanner.title1')} <span className="highlight">{t('scanner.title2')}</span></h2>
+                    <p className="scanner-desc">{t('scanner.desc')}</p>
                 </div>
                 
                 <div 
@@ -86,8 +87,8 @@ const Scanner = () => {
                 >
                     <div className="upload-dashed-inner">
                         <i className="fa-solid fa-camera upload-icon-new"></i>
-                        <h3>Drop a photo here, or tap to choose</h3>
-                        <p>JPG or PNG. One dog per photo works best.</p>
+                        <h3>{t('scanner.drop')}</h3>
+                        <p>{t('scanner.format')}</p>
                         <input 
                             type="file" 
                             ref={fileInputRef} 
@@ -99,26 +100,28 @@ const Scanner = () => {
                 </div>
                 
                 <button className="btn-primary btn-full-width" onClick={handleUploadClick} disabled={loading}>
-                    {loading ? <><i className="fa-solid fa-circle-notch fa-spin"></i> Analyzing image...</> : 'Identify my dog'}
+                    {loading ? <><i className="fa-solid fa-circle-notch fa-spin"></i> {t('scanner.analyzing')}</> : t('scanner.button')}
                 </button>
                 
                 {result && (
                     <div style={{marginTop: '30px', padding: '20px', background: 'rgba(255,255,255,0.05)', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)', animation: 'fadeIn 0.5s ease-in-out'}}>
                         <h3 style={{margin: '0 0 15px 0', color: 'var(--primary)', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '10px'}}>{result.breedName}</h3>
-                        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', fontSize: '0.9rem', lineHeight: '1.4'}}>
-                            <div><i className="fa-solid fa-earth-americas" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Origin:</strong> <br/>{result.countryOfOrigin || 'N/A'}</div>
-                            <div><i className="fa-solid fa-heart-pulse" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Life:</strong> <br/>{result.lifeExpectancy || 'N/A'}</div>
-                            <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-masks-theater" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Behavior:</strong> <br/>{result.behavior || 'N/A'}</div>
-                            <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-brain" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Temperament:</strong> <br/>{result.temperament || 'N/A'}</div>
-                            <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-hand-holding-heart" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>Care:</strong> <br/>{result.careRequirements || 'N/A'}</div>
-                        </div>
+                        {result.countryOfOrigin && (
+                            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', fontSize: '0.9rem', lineHeight: '1.4'}}>
+                                <div><i className="fa-solid fa-earth-americas" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>{t('scanner.origin')}</strong> <br/>{result.countryOfOrigin || 'N/A'}</div>
+                                <div><i className="fa-solid fa-heart-pulse" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>{t('scanner.life')}</strong> <br/>{result.lifeExpectancy || 'N/A'}</div>
+                                <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-masks-theater" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>{t('scanner.behavior')}</strong> <br/>{result.behavior || 'N/A'}</div>
+                                <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-brain" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>{t('scanner.temperament')}</strong> <br/>{result.temperament || 'N/A'}</div>
+                                <div style={{gridColumn: '1 / -1'}}><i className="fa-solid fa-hand-holding-heart" style={{color: 'var(--primary)', width: '20px'}}></i> <strong style={{color: '#aaa'}}>{t('scanner.care')}</strong> <br/>{result.careRequirements || 'N/A'}</div>
+                            </div>
+                        )}
                     </div>
                 )}
                 
                 <div className="scanner-features-centered" style={{marginTop: '20px'}}>
-                    <span><i className="fa-solid fa-check highlight"></i> Free</span>
-                    <span><i className="fa-solid fa-check highlight"></i> No photos stored</span>
-                    <span><i className="fa-solid fa-check highlight"></i> Fast results</span>
+                    <span><i className="fa-solid fa-check highlight"></i> {t('scanner.free')}</span>
+                    <span><i className="fa-solid fa-check highlight"></i> {t('scanner.no_photos')}</span>
+                    <span><i className="fa-solid fa-check highlight"></i> {t('scanner.fast')}</span>
                 </div>
             </div>
 

@@ -1,0 +1,156 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const resources = {
+  en: {
+    translation: {
+      "nav": {
+        "home": "Home",
+        "scanner": "AI Scanner",
+        "encyclopedia": "Encyclopedia",
+        "vet": "Vet Locator",
+        "signin": "Sign In"
+      },
+      "home": {
+        "badge": "PawIntel AI v2.0 is live",
+        "title1": "Discover Your Perfect",
+        "title2": "Canine Companion",
+        "desc": "Experience the future of pet care. Upload a photo for instant AI breed identification, get personalized recommendations, and chat with our smart veterinary assistant.",
+        "placeholder": "e.g., 'Friendly dogs for small apartments...'",
+        "ask_ai": "Ask AI",
+        "popular": "Popular:",
+        "breed_guide": "Breed Guide",
+        "find_vets": "Find Vets",
+        "identified": "Breed Identified",
+        "match": "Golden Retriever • 99.2% Match",
+        "assistant": "PawBot Assistant",
+        "online": "Online & Ready"
+      },
+      "scanner": {
+        "title1": "What breed is",
+        "title2": "my dog?",
+        "desc": "Upload a photo and our AI compares your dog against 120 breeds, taking only a few seconds.",
+        "drop": "Drop a photo here, or tap to choose",
+        "format": "JPG or PNG. One dog per photo works best.",
+        "button": "Identify my dog",
+        "analyzing": "Analyzing image...",
+        "origin": "Origin:",
+        "life": "Life:",
+        "behavior": "Behavior:",
+        "temperament": "Temperament:",
+        "care": "Care:",
+        "free": "Free",
+        "no_photos": "No photos stored",
+        "fast": "Fast results",
+        "error_identifying": "Error identifying image.",
+        "error_connecting": "Error connecting to server."
+      },
+      "encyclopedia": {
+        "title1": "All breeds we",
+        "title2": "recognize",
+        "desc": "These are the reference breeds our AI was trained on. Hover over any card to see more details.",
+        "button": "Identify a breed",
+        "loading": "Loading breeds from database...",
+        "origin": "Origin:",
+        "life": "Life:",
+        "behavior": "Behavior:"
+      },
+      "vet": {
+        "title1": "Vet",
+        "title2": "Locator",
+        "desc": "Find trusted veterinarians and pet clinics near your location. This feature is currently being integrated with Google Maps API.",
+        "placeholder": "Enter your zip code or city...",
+        "search": "Search"
+      },
+      "chatbot": {
+        "hello": "Hello! I'm PawBot. How can I help you and your furry friend today?",
+        "error": "Oops, I'm having trouble connecting right now.",
+        "error_general": "Sorry, an error occurred.",
+        "title": "PawBot AI",
+        "placeholder": "Type your question..."
+      }
+    }
+  },
+  vi: {
+    translation: {
+      "nav": {
+        "home": "Trang chủ",
+        "scanner": "Nhận diện AI",
+        "encyclopedia": "Bách khoa toàn thư",
+        "vet": "Tìm phòng khám",
+        "signin": "Đăng nhập"
+      },
+      "home": {
+        "badge": "PawIntel AI v2.0 đã ra mắt",
+        "title1": "Khám phá người bạn",
+        "title2": "Đồng hành hoàn hảo",
+        "desc": "Trải nghiệm tương lai của việc chăm sóc thú cưng. Tải ảnh lên để AI nhận diện giống chó ngay lập tức, nhận đề xuất cá nhân hóa, và trò chuyện với trợ lý thú y thông minh của chúng tôi.",
+        "placeholder": "VD: 'Chó thân thiện cho căn hộ nhỏ...'",
+        "ask_ai": "Hỏi AI",
+        "popular": "Phổ biến:",
+        "breed_guide": "Hướng dẫn giống",
+        "find_vets": "Tìm phòng khám",
+        "identified": "Đã nhận diện",
+        "match": "Golden Retriever • Khớp 99.2%",
+        "assistant": "Trợ lý PawBot",
+        "online": "Trực tuyến & Sẵn sàng"
+      },
+      "scanner": {
+        "title1": "Chó của tôi",
+        "title2": "giống gì?",
+        "desc": "Tải một bức ảnh lên và AI của chúng tôi sẽ so sánh chó của bạn với 120 giống chó, chỉ mất vài giây.",
+        "drop": "Thả ảnh vào đây, hoặc nhấn để chọn",
+        "format": "JPG hoặc PNG. Mỗi ảnh một con chó sẽ tốt nhất.",
+        "button": "Nhận diện chó của tôi",
+        "analyzing": "Đang phân tích hình ảnh...",
+        "origin": "Xuất xứ:",
+        "life": "Tuổi thọ:",
+        "behavior": "Hành vi:",
+        "temperament": "Tính cách:",
+        "care": "Chăm sóc:",
+        "free": "Miễn phí",
+        "no_photos": "Không lưu ảnh",
+        "fast": "Kết quả nhanh chóng",
+        "error_identifying": "Lỗi khi nhận diện hình ảnh.",
+        "error_connecting": "Lỗi kết nối máy chủ."
+      },
+      "encyclopedia": {
+        "title1": "Tất cả các giống",
+        "title2": "chúng tôi nhận diện",
+        "desc": "Đây là những giống chó tham chiếu mà AI của chúng tôi đã được huấn luyện. Di chuột qua thẻ để xem thêm chi tiết.",
+        "button": "Nhận diện giống chó",
+        "loading": "Đang tải các giống chó từ cơ sở dữ liệu...",
+        "origin": "Xuất xứ:",
+        "life": "Tuổi thọ:",
+        "behavior": "Hành vi:"
+      },
+      "vet": {
+        "title1": "Tìm phòng khám",
+        "title2": "Thú y",
+        "desc": "Tìm các bác sĩ thú y và phòng khám thú cưng uy tín gần bạn. Tính năng này hiện đang được tích hợp với Google Maps API.",
+        "placeholder": "Nhập mã bưu điện hoặc thành phố...",
+        "search": "Tìm kiếm"
+      },
+      "chatbot": {
+        "hello": "Xin chào! Tôi là PawBot. Tôi có thể giúp gì cho bạn và người bạn lắm lông của bạn hôm nay?",
+        "error": "Rất tiếc, tôi đang gặp sự cố kết nối ngay lúc này.",
+        "error_general": "Xin lỗi, đã xảy ra lỗi.",
+        "title": "PawBot AI",
+        "placeholder": "Nhập câu hỏi của bạn..."
+      }
+    }
+  }
+};
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources,
+    lng: localStorage.getItem('language') || 'en',
+    fallbackLng: "en",
+    interpolation: {
+      escapeValue: false
+    }
+  });
+
+export default i18n;

@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const Chatbot = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const { t, i18n } = useTranslation();
+    
+    // We only initialize with the first message when opening, or just keep it simple
     const [messages, setMessages] = useState([
-        { sender: 'bot', text: "Hello! I'm PawBot. How can I help you and your furry friend today?" }
+        { sender: 'bot', text: t('chatbot.hello') }
     ]);
     const [inputValue, setInputValue] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -22,17 +26,17 @@ const Chatbot = () => {
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: userMsg })
+                body: JSON.stringify({ message: userMsg, language: i18n.language })
             });
             const data = await res.json();
             
             if (res.ok) {
                 setMessages(prev => [...prev, { sender: 'bot', text: data.reply }]);
             } else {
-                setMessages(prev => [...prev, { sender: 'bot', text: "Oops, I'm having trouble connecting right now." }]);
+                setMessages(prev => [...prev, { sender: 'bot', text: t('chatbot.error') }]);
             }
         } catch (error) {
-            setMessages(prev => [...prev, { sender: 'bot', text: "Sorry, an error occurred." }]);
+            setMessages(prev => [...prev, { sender: 'bot', text: t('chatbot.error_general') }]);
         } finally {
             setIsTyping(false);
         }
@@ -45,7 +49,7 @@ const Chatbot = () => {
             </button>
             <div className={`chat-window ${isOpen ? '' : 'hidden'}`}>
                 <div className="chat-header">
-                    <h4>PawBot AI</h4>
+                    <h4>{t('chatbot.title')}</h4>
                     <button className="close-chat" onClick={toggleChat} style={{background:'transparent', border:'none', color:'white', cursor:'pointer'}}>
                         <i className="fa-solid fa-xmark"></i>
                     </button>
@@ -71,7 +75,7 @@ const Chatbot = () => {
                 <div className="chat-input" style={{display: 'flex'}}>
                     <input 
                         type="text" 
-                        placeholder="Type your question..." 
+                        placeholder={t('chatbot.placeholder')} 
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && handleSend()}
