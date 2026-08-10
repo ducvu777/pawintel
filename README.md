@@ -1,76 +1,87 @@
 # PawIntel AI Portal 🐾
 
-PawIntel is a modern, AI-driven web application designed to help users identify dog breeds, explore a comprehensive dog encyclopedia, and locate nearby veterinary clinics. Built with a focus on premium UI/UX, it features a unique "Dark Glassmorphism" design system.
+PawIntel is an AI-driven dynamic web application designed to provide users with personalized, intelligent, and interactive information related to puppies and dogs. 
 
-## 🚀 Features
+Traditional pet websites generally provide static information. PawIntel solves this by integrating Machine Learning, Natural Language Processing, and Computer Vision to create a smart and engaging user experience.
 
-- **AI Breed Scanner**: Upload a photo of any dog to instantly identify its breed using advanced AI integration. Features a 2-column drag-and-drop interface.
-- **Dog Encyclopedia**: A comprehensive, database-driven grid of dog breeds. Features an exclusive "Interactive Glassmorphism Overlay" that reveals detailed information (Origin, Life Expectancy, Behavior) on hover.
-- **Dynamic Data Loading**: Real-time data fetching from a local MySQL database with seamless loading animations.
-- **PawBot (AI Chatbot)**: A floating smart assistant ready to answer questions about dog care and breeds.
+## ✨ Features
+
+- 🤖 **AI Chatbot Assistant:** Powered by Groq API (Llama 3) for real-time pet care assistance, training guidance, and nutrition recommendations.
+- 📷 **AI Dog Breed Scanner:** Upload an image of a dog, and our AI (Powered by Google Gemini Vision) will instantly identify its breed.
+- 🐶 **Dynamic Encyclopedia:** Explore different dog breeds, their behavior, life expectancy, and care requirements.
+- 🏥 **Vet Locator (Upcoming):** Suggest nearby pet clinics based on your location.
+- 💡 **Personalized Recommendations (Upcoming):** Get breed suggestions tailored to your home size, lifestyle, and climate.
 
 ## 🛠️ Technology Stack
 
-- **Frontend**: ReactJS (Vite), React Router, CSS3 (Glassmorphism UI).
-- **Backend**: Node.js, Express.js.
-- **Database**: MySQL 8.0 (mysql2 connection pool).
-- **APIs**: Dog CEO API (for dynamic imagery), Custom internal REST APIs.
+- **Frontend:** React.js, Vite, HTML/CSS (Glassmorphism UI)
+- **Backend:** Node.js, Express.js
+- **Database:** MySQL
+- **AI Integration:** Google Gemini API (Vision), Groq API (NLP)
+- **Dependencies:** `multer` (File upload), `cors`, `dotenv`, `@google/generative-ai`
 
-## 💻 Hardware & Software Requirements
+## ⚙️ Hardware & Software Requirements
 
-### Hardware Requirements
-- **Processor (CPU)**: Minimum Core i3 (or equivalent), recommended Core i5/i7 for smooth development.
-- **Memory (RAM)**: Minimum 4GB, recommended 8GB or higher.
-- **Storage**: At least 500MB of free disk space.
+- **Hardware:** Intel Core i5/i7 Processor, 8GB RAM, 500GB SSD, Internet Connectivity.
+- **Software:** Node.js (v18+), MySQL Server (XAMPP/WAMP), Modern Web Browser (Chrome/Edge).
 
-### Software Requirements
-- **Operating System**: Windows 10/11, macOS, or Linux.
-- **Runtime Environment**: Node.js (v16.0.0 or higher recommended).
-- **Database Server**: MySQL Server 8.0+ and MySQL Workbench.
-- **Code Editor**: Visual Studio Code (recommended).
+---
 
-## 📦 Required Modules (Dependencies)
+## 🚀 Installation Instructions
 
-Before running the project, you must install the required Node.js modules.
+Follow these steps to run the PawIntel project on your local machine.
 
-**Backend Modules (Root folder):**
-- `express`: Web framework for Node.js
-- `mysql2`: MySQL client for Node.js with Promise support
-- `dotenv`: Loads environment variables from `.env` file
-- `cors`: Allows Cross-Origin Resource Sharing
+### 1. Clone the repository
+Extract the project ZIP file or clone the repository to your local machine.
 
-**Frontend Modules (client/ folder):**
-- `react`, `react-dom`: Core React libraries
-- `react-router-dom`: Routing for the Single Page Application
-- `vite`: Fast frontend build tool
-## ⚙️ Installation & Setup
+### 2. Install Dependencies
+Open your terminal in the root folder of the project (`pawintel/`) and run:
+```bash
+npm install
+```
+Then, navigate to the client folder and install frontend dependencies:
+```bash
+cd client
+npm install
+```
 
-1. **Clone the repository** (or navigate to the project directory).
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-3. **Database Setup**:
-   - Open MySQL Workbench.
-   - Run the script located at `database/setup.sql` to create the `pawintel_db` and insert sample data.
-4. **Environment Variables**:
-   - Rename `.env.example` to `.env` (or create one).
-   - Add your database credentials:
-     ```env
-     DB_HOST=localhost
-     DB_USER=root
-     DB_PASSWORD=your_mysql_password
-     DB_NAME=pawintel_db
-     PORT=3000
-     ```
-5. **Start the server**:
-   ```bash
-   node server.js
-   ```
-6. **View the app**: Open your browser and go to `http://localhost:3000`
+### 3. Setup the Database
+1. Make sure your MySQL server (e.g., XAMPP) is running.
+2. The application will automatically create the `pawintel_db` database and the required tables when you start the server for the first time.
 
-## 🎨 Design Philosophy
+### 4. Setup Environment Variables
+In the root directory, create a file named `.env` and add your database credentials and API keys:
 
-PawIntel utilizes a "Dark Glassmorphism" design language to convey a futuristic, AI-centric vibe while remaining warm and welcoming for pet lovers. 
-- **Colors**: Deep Navy backgrounds (`#0f172a`), Amber/Gold accents (`#f59e0b`), and clean white text.
-- **Interactions**: Smooth 3D hover effects, masonry grids, and cascading load animations for a native-app feel.
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=pawintel_db
+PORT=3000
+
+# AI API Keys
+GROQ_API_KEY=your_groq_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+### 5. Run the Application
+Open a terminal in the root directory of the project and run the following command to start both the Backend and Frontend concurrently:
+```bash
+npm run dev
+```
+
+The application will be available at:
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:3000`
+
+---
+
+## 👥 Team Delegation
+
+- **Team Leader / Main Dev:** Setup Architecture, React Frontend, Express Backend, MySQL Initialization, AI Chatbot (Groq), AI Scanner (Gemini).
+- **Frontend / Fullstack Dev:** UI/UX for Encyclopedia, Quiz forms for Recommendations, Vet Locator integration.
+- **Database & Content:** Design schema, collect 20-30 dog breeds data, prepare 50 test images.
+- **Business Analyst / Documentation:** Create Project Report (Flowcharts, DFDs), format this README, and record Demo Video.
+
+---
+*Created as an IT educational project demonstrating the integration of AI technologies with modern web development.*

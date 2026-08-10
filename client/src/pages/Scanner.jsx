@@ -4,6 +4,9 @@ const Scanner = () => {
     const fileInputRef = useRef(null);
     const [isDragging, setIsDragging] = useState(false);
 
+    const [result, setResult] = useState(null);
+    const [loading, setLoading] = useState(false);
+
     const handleUploadClick = () => {
         if (fileInputRef.current) {
             fileInputRef.current.click();
@@ -20,29 +23,58 @@ const Scanner = () => {
         setIsDragging(false);
     };
 
+    const processFile = async (file) => {
+        if (!file) return;
+        setLoading(true);
+        setResult(null);
+
+        const formData = new FormData();
+        formData.append('image', file);
+
+        try {
+            const res = await fetch('/api/scan', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            
+            if (res.ok) {
+                setResult(data.breed);
+            } else {
+                setResult('Error identifying image.');
+            }
+        } catch (error) {
+            setResult('Error connecting to server.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const handleDrop = (e) => {
         e.preventDefault();
         setIsDragging(false);
         const files = e.dataTransfer.files;
         if(files.length > 0) {
-            alert(`File ${files[0].name} uploaded for AI analysis!`);
+            processFile(files[0]);
         }
     };
 
     const handleFileChange = (e) => {
         if(e.target.files && e.target.files.length > 0) {
-            alert(`File ${e.target.files[0].name} uploaded for AI analysis!`);
+            processFile(e.target.files[0]);
         }
     };
 
     return (
         <section id="scanner" className="scanner-split-section" style={{paddingTop: '100px', minHeight: '80vh'}}>
-            <div className="scanner-header-left">
-                <h2>What breed is <span className="highlight">my dog?</span></h2>
-                <p>Upload a photo and our AI compares your dog against 120 breeds, then shows the three closest matches with confidence scores. It takes about ten seconds.</p>
+            <div className="scanner-left">
+                <div className="mb-8">
+                    <h2 className="scanner-title">What breed is <span className="highlight">my dog?</span></h2>
+                    <p className="scanner-desc">Upload a photo and our AI compares your dog against 120 breeds, taking only a few seconds.</p>
+                </div>
                 
                 <div 
-                    className="upload-glass-box" 
+                    className="upload-glass-box centered-upload" 
                     onClick={handleUploadClick} 
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
@@ -66,17 +98,24 @@ const Scanner = () => {
                     </div>
                 </div>
                 
-                <button className="btn-primary" style={{width: '100%', marginTop: '20px', padding: '15px'}} onClick={handleUploadClick}>
-                    Identify my dog
+                <button className="btn-primary btn-full-width" onClick={handleUploadClick} disabled={loading}>
+                    {loading ? 'Analyzing...' : 'Identify my dog'}
                 </button>
                 
-                <div style={{display: 'flex', justifyContent: 'space-between', marginTop: '20px', fontSize: '0.8rem', color: 'var(--text-muted)'}}>
-                    <span><i className="fa-solid fa-check highlight"></i> Free, no sign-up</span>
-                    <span><i className="fa-solid fa-check highlight"></i> Photos never stored</span>
-                    <span><i className="fa-solid fa-check highlight"></i> Results in seconds</span>
+                {result && (
+                    <div style={{marginTop: '20px', padding: '15px', background: 'rgba(255,255,255,0.1)', borderRadius: '12px', border: '1px solid var(--primary)'}}>
+                        <h4 style={{margin: 0, color: 'var(--primary)'}}>AI Analysis Result:</h4>
+                        <p style={{fontSize: '1.2rem', margin: '10px 0 0 0', fontWeight: 'bold'}}>{result}</p>
+                    </div>
+                )}
+                
+                <div className="scanner-features-centered" style={{marginTop: '20px'}}>
+                    <span><i className="fa-solid fa-check highlight"></i> Free</span>
+                    <span><i className="fa-solid fa-check highlight"></i> No photos stored</span>
+                    <span><i className="fa-solid fa-check highlight"></i> Fast results</span>
                 </div>
             </div>
-            
+
             <div className="scanner-right">
                 <div className="masonry-wrapper">
                     <div className="masonry-col">
