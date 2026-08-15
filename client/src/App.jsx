@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import Scanner from './pages/Scanner';
 import Encyclopedia from './pages/Encyclopedia';
 import VetLocator from './pages/VetLocator';
+import Auth from './pages/Auth';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="/scanner" element={<Scanner />} />
           <Route path="/encyclopedia" element={<Encyclopedia />} />
           <Route path="/vet" element={<VetLocator />} />
+          <Route path="/auth" element={<Auth />} />
         </Routes>
       </main>
       <Chatbot />

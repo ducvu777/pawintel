@@ -9,7 +9,8 @@ const resources = {
         "scanner": "AI Scanner",
         "encyclopedia": "Encyclopedia",
         "vet": "Vet Locator",
-        "signin": "Sign In"
+        "signin": "Sign In",
+        "logout": "Logout"
       },
       "home": {
         "badge": "PawIntel AI v2.0 is live",
@@ -81,6 +82,28 @@ const resources = {
         "error_general": "Sorry, an error occurred.",
         "title": "PawBot AI",
         "placeholder": "Type your question..."
+      },
+      "auth": {
+        "login": "Welcome Back",
+        "register": "Create Account",
+        "subtitle_login": "Log in to experience AI",
+        "subtitle_register": "Register to get started",
+        "name": "Full Name",
+        "name_placeholder": "Your name",
+        "email": "Email Address",
+        "password": "Password",
+        "password_placeholder_login": "Enter password",
+        "password_placeholder_register": "At least 6 characters",
+        "confirm_password": "Confirm Password",
+        "confirm_password_placeholder": "Confirm your password",
+        "login_btn": "Sign In",
+        "register_btn": "Create Account",
+        "no_account": "Don't have an account?",
+        "has_account": "Already have an account?",
+        "register_link": "Sign up here",
+        "login_link": "Log in here",
+        "register_success": "Registration successful. Please log in.",
+        "password_mismatch": "Passwords do not match."
       }
     }
   },
@@ -91,7 +114,8 @@ const resources = {
         "scanner": "Nhận diện AI",
         "encyclopedia": "Bách khoa toàn thư",
         "vet": "Tìm phòng khám",
-        "signin": "Đăng nhập"
+        "signin": "Đăng nhập",
+        "logout": "Đăng xuất"
       },
       "home": {
         "badge": "PawIntel AI v2.0 đã ra mắt",
@@ -163,6 +187,28 @@ const resources = {
         "error_general": "Xin lỗi, đã xảy ra lỗi.",
         "title": "PawBot AI",
         "placeholder": "Nhập câu hỏi của bạn..."
+      },
+      "auth": {
+        "login": "Đăng nhập",
+        "register": "Tạo tài khoản",
+        "subtitle_login": "Đăng nhập để trải nghiệm AI",
+        "subtitle_register": "Đăng ký để bắt đầu trải nghiệm",
+        "name": "Họ và tên",
+        "name_placeholder": "Tên của bạn",
+        "email": "Địa chỉ Email",
+        "password": "Mật khẩu",
+        "password_placeholder_login": "Nhập mật khẩu",
+        "password_placeholder_register": "Tối thiểu 6 ký tự",
+        "confirm_password": "Nhập lại mật khẩu",
+        "confirm_password_placeholder": "Nhập lại mật khẩu",
+        "login_btn": "Đăng nhập",
+        "register_btn": "Đăng ký",
+        "no_account": "Chưa có tài khoản?",
+        "has_account": "Đã có tài khoản?",
+        "register_link": "Đăng ký ngay",
+        "login_link": "Đăng nhập ngay",
+        "register_success": "Đăng ký thành công. Vui lòng đăng nhập.",
+        "password_mismatch": "Mật khẩu không khớp."
       }
     }
   }
