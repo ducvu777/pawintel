@@ -4,7 +4,6 @@ const express = require('express');
 const mysql = require('mysql2/promise');
 const cors = require('cors');
 const multer = require('multer');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -98,7 +97,7 @@ app.get('/api/test', (req, res) => {
 app.get('/api/breeds', async (req, res) => {
     try {
         if (!pool) return res.status(500).json({ error: 'Database not initialized' });
-        const [rows] = await pool.query('SELECT * FROM breeds');
+        const [rows] = await pool.query('SELECT * FROM breeds LIMIT 100');
         res.json(rows);
     } catch (error) {
         console.error('Error fetching breeds:', error);
@@ -109,33 +108,77 @@ app.get('/api/breeds', async (req, res) => {
 // --- AI Endpoints (Groq API - Free and Extremely Fast) ---
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 
-app.post('/api/chat', async (req, res) => {
+app.post('/api/chat', upload.single('image'), async (req, res) => {
     try {
         const { message, language } = req.body;
-        if (!message) return res.status(400).json({ error: 'Message is required' });
-        if (!GROQ_API_KEY) return res.status(500).json({ error: 'Missing GROQ_API_KEY in .env' });
+        const file = req.file;
 
-        const langText = language === 'vi' ? 'in Vietnamese' : 'in English';
+        if (!message && !file) return res.status(400).json({ error: 'Message or image is required' });
 
-        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${GROQ_API_KEY}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                model: "llama-3.3-70b-versatile",
-                messages: [
-                    { role: "system", content: `You are PawBot, a helpful AI assistant for a dog-lover website. Answer directly and get straight to the point without unnecessary conversational filler. Use ${langText}.` },
-                    { role: "user", content: message }
-                ]
-            })
-        });
+        const langText = language === 'vi' ? 'in Vietnamese (Tiếng Việt)' : 'in English';
 
-        const data = await response.json();
-        const reply = data.choices[0]?.message?.content || "Woof! I'm happy to help.";
+        if (file) {
+            // Multimodal Request -> Use Gemini
+            const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+            if (!GEMINI_API_KEY) return res.status(500).json({ error: 'Missing GEMINI_API_KEY in .env' });
 
-        res.json({ reply });
+            const base64Image = file.buffer.toString('base64');
+            const mimeType = file.mimetype;
+
+            const requestBody = {
+                system_instruction: {
+                    parts: [{ text: `You are PawBot, a helpful AI assistant for a dog-lover website. The user has uploaded an image. You MUST focus strictly on analyzing and answering questions about the provided image. Do not provide information that is unrelated to the image. Answer directly and get straight to the point. You MUST use ${langText} for your answer.` }]
+                },
+                contents: [{
+                    parts: [
+                        { text: message || (language === 'vi' ? "Phân tích ảnh này." : "Analyze this image.") },
+                        {
+                            inline_data: {
+                                mime_type: mimeType,
+                                data: base64Image
+                            }
+                        }
+                    ]
+                }]
+            };
+
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=${GEMINI_API_KEY}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(requestBody)
+            });
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(`Gemini API error: ${JSON.stringify(data)}`);
+            }
+
+            const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Woof! I'm happy to help.";
+            return res.json({ reply });
+
+        } else {
+            // Text-only Request -> Use Groq
+            if (!GROQ_API_KEY) return res.status(500).json({ error: 'Missing GROQ_API_KEY in .env' });
+
+            const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${GROQ_API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    model: "llama-3.3-70b-versatile",
+                    messages: [
+                        { role: "system", content: `You are PawBot, a helpful AI assistant for a dog-lover website. Answer directly and get straight to the point without unnecessary conversational filler. You MUST use ${langText} for your answer. If answering in Vietnamese, DO NOT use any Chinese characters (Hanzi), use ONLY the standard Vietnamese alphabet.` },
+                        { role: "user", content: message }
+                    ]
+                })
+            });
+
+            const data = await response.json();
+            const reply = data.choices[0]?.message?.content || "Woof! I'm happy to help.";
+            return res.json({ reply });
+        }
     } catch (error) {
         console.error('Error in /api/chat:', error);
         res.status(500).json({ error: 'Failed to get AI response' });
@@ -147,48 +190,122 @@ app.post('/api/scan', upload.single('image'), async (req, res) => {
         if (!req.file) return res.status(400).json({ error: 'No image uploaded' });
 
         const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-        if (!GEMINI_API_KEY) return res.status(500).json({ error: 'Missing GEMINI_API_KEY in .env' });
+        if (!GEMINI_API_KEY) return res.status(500).json({ error: 'Missing GEMINI_API_KEY in .env. Please add it to use the fast scanner.' });
 
-        const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
+        const language = req.body.language;
+        const langName = language === 'vi' ? 'VIETNAMESE (Tiếng Việt)' : 'ENGLISH';
 
-        const imageParts = [
-            {
-                inlineData: {
-                    data: req.file.buffer.toString("base64"),
-                    mimeType: req.file.mimetype
+        const prompt = `Identify the dog breed in this image. You must return the top 3 visually similar dog breeds and their similarity percentages.
+        If the image is not a dog, return "Not a dog" for the first match breedName with 100 percentage, and "N/A" for the other fields.
+        CRITICAL: All detailed information fields (countryOfOrigin, behavior, lifeExpectancy, temperament, careRequirements) MUST be completely translated to ${langName}.`;
+
+        const base64Image = req.file.buffer.toString("base64");
+        
+        // Google Gemini API Request Payload
+        const requestBody = {
+            systemInstruction: {
+                parts: [{ text: language === 'vi' ? 'You are a dog expert. You MUST translate and write ALL of your responses in Vietnamese (Tiếng Việt). Do NOT use English.' : 'You are a dog expert. Respond in English.' }]
+            },
+            contents: [{
+                parts: [
+                    { text: prompt },
+                    {
+                        inline_data: {
+                            mime_type: req.file.mimetype,
+                            data: base64Image
+                        }
+                    }
+                ]
+            }],
+            generationConfig: {
+                temperature: 0.2,
+                response_mime_type: "application/json",
+                response_schema: {
+                    type: "OBJECT",
+                    properties: {
+                        matches: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    breedName: { type: "STRING", description: "Name of the breed (e.g. Samoyed)" },
+                                    percentage: { type: "NUMBER", description: "Visual similarity percentage" }
+                                }
+                            }
+                        },
+                        countryOfOrigin: { type: "STRING", description: `Country of origin (MUST be written in ${langName})` },
+                        behavior: { type: "STRING", description: `Behavior description (MUST be written in ${langName})` },
+                        lifeExpectancy: { type: "STRING", description: `Life expectancy (MUST be written in ${langName})` },
+                        temperament: { type: "STRING", description: `Temperament description (MUST be written in ${langName})` },
+                        careRequirements: { type: "STRING", description: `Care requirements (MUST be written in ${langName})` }
+                    }
                 }
             }
-        ];
+        };
 
-        const prompt = `Identify the dog breed in this image. Respond ONLY with a valid JSON object (no markdown, no backticks) containing exactly these 6 keys: 
-        "breedName" (string), 
-        "countryOfOrigin" (string), 
-        "behavior" (string), 
-        "lifeExpectancy" (string), 
-        "temperament" (string), 
-        "careRequirements" (string). 
-        If the image is not a dog, return "Not a dog" for all fields.`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000); // 20s timeout for Gemini
+
+        let response;
+        try {
+            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=${GEMINI_API_KEY}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(requestBody),
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+        } catch (fetchError) {
+            clearTimeout(timeoutId);
+            throw new Error("Google Gemini API request timed out or failed.");
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(`Gemini API error: ${JSON.stringify(data)}`);
+        }
+
+        const textResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        console.log("=========================================");
+        console.log("🔥 AI RAW RESPONSE:", textResponse);
+        console.log("=========================================");
         
-        const result = await model.generateContent([prompt, ...imageParts]);
-        const response = await result.response;
-        const textResponse = response.text().trim();
+        // Gemini already returns JSON because of response_mime_type, but we clean it just in case
+        let jsonStr = textResponse.trim();
+        const jsonMatch = textResponse.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+            jsonStr = jsonMatch[0];
+        }
         
-        // Strip markdown backticks if Gemini still sends them
-        const jsonStr = textResponse.replace(/^```json\s*/i, '').replace(/\s*```$/i, '');
-        
+        // Remove trailing commas which are a common AI JSON mistake
+        jsonStr = jsonStr.replace(/,\s*([\]}])/g, '$1');
+
         let breedData = {};
         try {
             breedData = JSON.parse(jsonStr);
         } catch (e) {
-            console.error("JSON parse error:", jsonStr);
-            breedData = { breedName: "Unknown Breed (AI Error)" };
+            console.error("JSON parse error. Extracted string was:", jsonStr);
+            breedData = { 
+                matches: [
+                    { breedName: "Unknown Breed (AI Error)", percentage: 100 }
+                ],
+                countryOfOrigin: "N/A",
+                behavior: "N/A",
+                lifeExpectancy: "N/A",
+                temperament: "N/A",
+                careRequirements: "N/A"
+            };
         }
 
         res.json(breedData);
     } catch (error) {
-        console.error('Error in /api/scan:', error);
-        res.status(500).json({ error: 'Failed to scan image' });
+        console.error('--- OPENROUTER API ERROR ---');
+        console.error(error.stack || error.message || error);
+        console.error('----------------------------');
+        res.status(500).json({ error: 'Failed to scan image', details: error.message });
     }
 });
 

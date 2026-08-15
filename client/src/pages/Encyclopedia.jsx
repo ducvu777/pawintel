@@ -32,12 +32,12 @@ const Encyclopedia = () => {
                         console.error('Image fetch error', e);
                     }
                     
-                    // Map DB column names to what the UI expects
+                    // Ensure we don't overwrite with undefined
                     return { 
                         ...breed, 
                         imgUrl,
-                        origin: breed.country_of_origin,
-                        behavior: breed.behavior_traits
+                        origin: breed.origin || breed.country_of_origin || 'Unknown',
+                        behavior: breed.behavior || breed.behavior_traits || 'Unknown'
                     };
                 }));
 

@@ -38,12 +38,20 @@ const resources = {
         "life": "Life:",
         "behavior": "Behavior:",
         "temperament": "Temperament:",
-        "care": "Care:",
+        "care": "Care Requirements:",
+        "scan_another": "Scan another image",
         "free": "Free",
         "no_photos": "No photos stored",
         "fast": "Fast results",
         "error_identifying": "Error identifying image.",
-        "error_connecting": "Error connecting to server."
+        "error_connecting": "Error connecting to server.",
+        "ready": "Ready. Hit the button below.",
+        "select_image": "Select an image",
+        "takes_after": "Here's who your dog takes after",
+        "takes_after_desc": "The three closest breed matches, ranked by visual similarity.",
+        "closest_match": "Closest match",
+        "visual_similarity": "visual similarity",
+        "breed_details": "Breed Details"
       },
       "encyclopedia": {
         "title1": "All breeds we",
@@ -56,11 +64,16 @@ const resources = {
         "behavior": "Behavior:"
       },
       "vet": {
-        "title1": "Vet",
-        "title2": "Locator",
-        "desc": "Find trusted veterinarians and pet clinics near your location. This feature is currently being integrated with Google Maps API.",
-        "placeholder": "Enter your zip code or city...",
-        "search": "Search"
+        "title1": "Find",
+        "title2": "Vet Clinics",
+        "desc": "Find trusted veterinarians and pet clinics near you. Powered by OpenStreetMap API.",
+        "placeholder": "Enter zip code or city...",
+        "search": "Search",
+        "locate_me": "Locate Me",
+        "you_are_here": "You are here",
+        "nearby_clinics": "Nearby Clinics",
+        "no_clinics": "No clinics found. Try searching or locating yourself.",
+        "searching": "Searching for clinics..."
       },
       "chatbot": {
         "hello": "Hello! I'm PawBot. How can I help you and your furry friend today?",
@@ -108,11 +121,19 @@ const resources = {
         "behavior": "Hành vi:",
         "temperament": "Tính cách:",
         "care": "Chăm sóc:",
+        "scan_another": "Quét ảnh khác",
         "free": "Miễn phí",
         "no_photos": "Không lưu ảnh",
         "fast": "Kết quả nhanh chóng",
         "error_identifying": "Lỗi khi nhận diện hình ảnh.",
-        "error_connecting": "Lỗi kết nối máy chủ."
+        "error_connecting": "Lỗi kết nối máy chủ.",
+        "ready": "Đã sẵn sàng. Nhấn nút bên dưới.",
+        "select_image": "Chọn một hình ảnh",
+        "takes_after": "Chó của bạn trông giống ai nhất",
+        "takes_after_desc": "Ba giống chó có độ tương đồng ngoại hình cao nhất.",
+        "closest_match": "Giống nhất",
+        "visual_similarity": "độ tương đồng",
+        "breed_details": "Chi tiết giống"
       },
       "encyclopedia": {
         "title1": "Tất cả các giống",
@@ -127,9 +148,14 @@ const resources = {
       "vet": {
         "title1": "Tìm phòng khám",
         "title2": "Thú y",
-        "desc": "Tìm các bác sĩ thú y và phòng khám thú cưng uy tín gần bạn. Tính năng này hiện đang được tích hợp với Google Maps API.",
+        "desc": "Tìm các bác sĩ thú y và phòng khám thú cưng uy tín gần bạn. Được cung cấp bởi OpenStreetMap API.",
         "placeholder": "Nhập mã bưu điện hoặc thành phố...",
-        "search": "Tìm kiếm"
+        "search": "Tìm kiếm",
+        "locate_me": "Vị trí của tôi",
+        "you_are_here": "Bạn đang ở đây",
+        "nearby_clinics": "Phòng khám lân cận",
+        "no_clinics": "Không tìm thấy phòng khám nào. Thử tìm kiếm hoặc định vị lại.",
+        "searching": "Đang tìm phòng khám..."
       },
       "chatbot": {
         "hello": "Xin chào! Tôi là PawBot. Tôi có thể giúp gì cho bạn và người bạn lắm lông của bạn hôm nay?",

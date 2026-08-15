@@ -1,8 +1,23 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 const Home = () => {
     const { t } = useTranslation();
+    const [inputValue, setInputValue] = useState('');
+
+    const handleAskAI = () => {
+        if (!inputValue.trim()) return;
+        const event = new CustomEvent('open-chatbot', { detail: { message: inputValue } });
+        window.dispatchEvent(event);
+        setInputValue('');
+    };
+
+    const handleKeyPress = (e) => {
+        if (e.key === 'Enter') {
+            handleAskAI();
+        }
+    };
 
     return (
         <header id="home" className="hero-section">
@@ -29,8 +44,14 @@ const Home = () => {
                     <div className="hero-search-wrapper">
                         <div className="search-bar-premium">
                             <i className="fa-solid fa-wand-magic-sparkles text-gradient"></i>
-                            <input type="text" placeholder={t('home.placeholder')} />
-                            <button className="btn-search-premium">
+                            <input 
+                                type="text" 
+                                placeholder={t('home.placeholder')} 
+                                value={inputValue}
+                                onChange={(e) => setInputValue(e.target.value)}
+                                onKeyPress={handleKeyPress}
+                            />
+                            <button className="btn-search-premium" onClick={handleAskAI}>
                                 {t('home.ask_ai')} <i className="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
@@ -38,9 +59,9 @@ const Home = () => {
                     
                     <div className="quick-actions">
                         <span>{t('home.popular')}</span>
-                        <Link to="/scanner" className="action-tag">{t('home.breed_guide')}</Link>
-                        <Link to="/encyclopedia" className="action-tag">{t('home.breed_guide')}</Link>
-                        <Link to="/vet" className="action-tag">{t('home.find_vets')}</Link>
+                        <Link to="/scanner" className="action-tag">{t('nav.scanner')}</Link>
+                        <Link to="/encyclopedia" className="action-tag">{t('nav.encyclopedia')}</Link>
+                        <Link to="/vet" className="action-tag">{t('nav.vet')}</Link>
                     </div>
                 </div>
 
