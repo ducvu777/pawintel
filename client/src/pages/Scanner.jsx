@@ -48,11 +48,25 @@ const Scanner = () => {
             if (res.ok) {
                 setResult(data);
             } else {
-                setResult({ breedName: t('scanner.error_identifying') });
+                setResult({ 
+                    matches: [{ breedName: t('scanner.error_identifying'), percentage: 0 }],
+                    countryOfOrigin: 'N/A',
+                    behavior: 'N/A',
+                    lifeExpectancy: 'N/A',
+                    temperament: 'N/A',
+                    careRequirements: 'N/A'
+                });
             }
         } catch (error) {
             console.error("Fetch error:", error);
-            setResult({ breedName: t('scanner.error_connecting') });
+            setResult({ 
+                matches: [{ breedName: t('scanner.error_connecting'), percentage: 0 }],
+                countryOfOrigin: 'N/A',
+                behavior: 'N/A',
+                lifeExpectancy: 'N/A',
+                temperament: 'N/A',
+                careRequirements: 'N/A'
+            });
         } finally {
             setLoading(false);
         }
@@ -158,20 +172,20 @@ const Scanner = () => {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '25px' }}>
                         <div>
                             <span style={{ color: 'var(--primary)', fontSize: '1rem', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '2px' }}>{t('scanner.closest_match')}</span>
-                            <h2 style={{ fontSize: '3.5rem', color: '#fff', margin: '10px 0 0 0', fontWeight: '900', letterSpacing: '-1px' }}>{result.matches[0].breedName}</h2>
+                            <h2 style={{ fontSize: '3.5rem', color: '#fff', margin: '10px 0 0 0', fontWeight: '900', letterSpacing: '-1px' }}>{result.matches?.[0]?.breedName || 'Unknown Breed'}</h2>
                         </div>
                         <div style={{ fontSize: '1.8rem', color: '#fff', fontWeight: 'bold' }}>
-                            {result.matches[0].percentage}%
+                            {result.matches?.[0]?.percentage || 0}%
                         </div>
                     </div>
                     <div className="progress-bar-container" style={{ height: '16px' }}>
-                        <div className="progress-bar-fill" style={{ width: `${result.matches[0].percentage}%` }}></div>
+                        <div className="progress-bar-fill" style={{ width: `${result.matches?.[0]?.percentage || 0}%` }}></div>
                     </div>
-                    <p style={{ margin: '15px 0 0 0', color: 'var(--text-muted)', fontSize: '1.1rem' }}>{result.matches[0].percentage}% {t('scanner.visual_similarity')}</p>
+                    <p style={{ margin: '15px 0 0 0', color: 'var(--text-muted)', fontSize: '1.1rem' }}>{result.matches?.[0]?.percentage || 0}% {t('scanner.visual_similarity')}</p>
                 </div>
 
                 {/* Top 2 and 3 Matches */}
-                {result.matches.length > 1 && (
+                {result.matches && result.matches.length > 1 && (
                     <div style={{ display: 'flex', gap: '30px', flexWrap: 'wrap', marginBottom: '40px' }}>
                         {result.matches.slice(1, 3).map((match, idx) => (
                             <div className="match-card-secondary" key={idx} style={{ padding: '25px' }}>
@@ -190,7 +204,7 @@ const Scanner = () => {
                 {/* Breed Details Section */}
                 {result.countryOfOrigin && result.countryOfOrigin !== 'N/A' && (
                     <div style={{marginTop: '40px', padding: '30px', background: 'rgba(255,255,255,0.02)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.05)'}}>
-                        <h4 style={{margin: '0 0 20px 0', fontSize: '1.5rem', color: 'var(--primary)', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '15px'}}>{t('scanner.breed_details')} ({result.matches[0].breedName})</h4>
+                        <h4 style={{margin: '0 0 20px 0', fontSize: '1.5rem', color: 'var(--primary)', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '15px'}}>{t('scanner.breed_details')} ({result.matches?.[0]?.breedName || 'Unknown Breed'})</h4>
                         <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '25px', fontSize: '1.05rem', lineHeight: '1.5'}}>
                             <div><i className="fa-solid fa-earth-americas" style={{color: 'var(--primary)', width: '25px'}}></i> <strong style={{color: '#aaa'}}>{t('scanner.origin')}</strong> <br/><span style={{color: '#fff'}}>{result.countryOfOrigin || 'N/A'}</span></div>
                             <div><i className="fa-solid fa-heart-pulse" style={{color: 'var(--primary)', width: '25px'}}></i> <strong style={{color: '#aaa'}}>{t('scanner.life')}</strong> <br/><span style={{color: '#fff'}}>{result.lifeExpectancy || 'N/A'}</span></div>

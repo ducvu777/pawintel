@@ -6,6 +6,8 @@ import Scanner from './pages/Scanner';
 import Encyclopedia from './pages/Encyclopedia';
 import VetLocator from './pages/VetLocator';
 import Auth from './pages/Auth';
+import MyDogs from './pages/MyDogs';
+import Recommendation from './pages/Recommendation';
 
 function App() {
   return (
@@ -18,6 +20,8 @@ function App() {
           <Route path="/encyclopedia" element={<Encyclopedia />} />
           <Route path="/vet" element={<VetLocator />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/my-dogs" element={<MyDogs />} />
+          <Route path="/recommendation" element={<Recommendation />} />
         </Routes>
       </main>
       <Chatbot />

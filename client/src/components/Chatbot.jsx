@@ -14,6 +14,18 @@ const Chatbot = () => {
     const [inputValue, setInputValue] = useState('');
     const [isTyping, setIsTyping] = useState(false);
     const [selectedImage, setSelectedImage] = useState(null);
+    const [imagePreviewUrl, setImagePreviewUrl] = useState(null);
+
+    useEffect(() => {
+        if (!selectedImage) {
+            setImagePreviewUrl(null);
+            return;
+        }
+        const objectUrl = URL.createObjectURL(selectedImage);
+        setImagePreviewUrl(objectUrl);
+        return () => URL.revokeObjectURL(objectUrl);
+    }, [selectedImage]);
+
     const messagesEndRef = useRef(null);
 
     const scrollToBottom = () => {
@@ -146,10 +158,10 @@ const Chatbot = () => {
                     )}
                     <div ref={messagesEndRef} />
                 </div>
-                {selectedImage && (
+                {imagePreviewUrl && (
                     <div style={{ padding: '10px', background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <img src={URL.createObjectURL(selectedImage)} alt="preview" style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '8px' }} />
-                        <span style={{ color: 'white', flex: 1, fontSize: '0.8rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{selectedImage.name}</span>
+                        <img src={imagePreviewUrl} alt="preview" style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '8px' }} />
+                        <span style={{ color: 'white', flex: 1, fontSize: '0.8rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{selectedImage?.name || ''}</span>
                         <button onClick={() => setSelectedImage(null)} style={{ background: 'transparent', border: 'none', color: '#ff4d4f', cursor: 'pointer' }}><i className="fa-solid fa-times"></i></button>
                     </div>
                 )}
