@@ -8,6 +8,7 @@ import VetLocator from './pages/VetLocator';
 import Auth from './pages/Auth';
 import MyDogs from './pages/MyDogs';
 import Recommendation from './pages/Recommendation';
+import ChatHistory from './pages/ChatHistory';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/auth" element={<Auth />} />
           <Route path="/my-dogs" element={<MyDogs />} />
           <Route path="/recommendation" element={<Recommendation />} />
+          <Route path="/chat-history" element={<ChatHistory />} />
         </Routes>
       </main>
       <Chatbot />

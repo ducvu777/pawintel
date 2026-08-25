@@ -59,9 +59,16 @@ const Chatbot = () => {
         setInputValue('');
         setSelectedImage(null);
 
+        const headers = {};
+        const token = localStorage.getItem('token');
+        if (token) {
+            headers['Authorization'] = `Bearer ${token}`;
+        }
+
         try {
             const res = await fetch('/api/chat', {
                 method: 'POST',
+                headers,
                 body: formData
             });
             const data = await res.json();

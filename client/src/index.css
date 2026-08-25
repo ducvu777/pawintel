@@ -1120,3 +1120,16 @@ body::after {
 .markdown-content li {
     margin-bottom: 0.25rem;
 }
+
+/* Leaflet Map Fixes */
+.leaflet-container {
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1;
+}
+.leaflet-pane {
+    z-index: 1 !important;
+}
+.leaflet-top, .leaflet-bottom {
+    z-index: 1000 !important;
+}

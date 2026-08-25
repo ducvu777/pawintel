@@ -12,7 +12,8 @@ const resources = {
         "signin": "Sign In",
         "logout": "Logout",
         "my_dogs": "My Dogs",
-        "recommendation": "Recommendation"
+        "recommendation": "Recommendation",
+        "chat_history": "Chat History"
       },
       "home": {
         "badge": "PawIntel AI v2.0 is live",
@@ -84,6 +85,21 @@ const resources = {
         "error_general": "Sorry, an error occurred.",
         "title": "PawBot AI",
         "placeholder": "Type your question..."
+      },
+      "chatHistory": {
+        "title1": "Chat",
+        "title2": "History",
+        "desc": "Review your past conversations and answers from PawBot assistant.",
+        "loading": "Loading chat history...",
+        "empty": "You don't have any chat history yet.",
+        "empty_desc": "Start a conversation with PawBot to see your history saved here.",
+        "error": "Failed to load chat history.",
+        "delete": "Delete",
+        "delete_confirm": "Are you sure you want to delete this conversation?",
+        "delete_success": "Conversation deleted successfully.",
+        "user": "You",
+        "pawbot": "PawBot",
+        "start_chat": "Chat with PawBot"
       },
       "auth": {
         "login": "Welcome Back",
@@ -160,7 +176,9 @@ const resources = {
         "ranking_3": "#3 Good Match",
         "origin": "Origin",
         "life": "Life Expectancy",
-        "behavior": "Behavior"
+        "behavior": "Behavior",
+        "temperament": "Temperament",
+        "care_req": "Care Requirements"
       }
     }
   },
@@ -174,7 +192,8 @@ const resources = {
         "signin": "Đăng nhập",
         "logout": "Đăng xuất",
         "my_dogs": "Chó của tôi",
-        "recommendation": "Gợi ý giống chó"
+        "recommendation": "Gợi ý giống chó",
+        "chat_history": "Lịch sử chat"
       },
       "home": {
         "badge": "PawIntel AI v2.0 đã ra mắt",
@@ -246,6 +265,21 @@ const resources = {
         "error_general": "Xin lỗi, đã xảy ra lỗi.",
         "title": "PawBot AI",
         "placeholder": "Nhập câu hỏi của bạn..."
+      },
+      "chatHistory": {
+        "title1": "Lịch sử",
+        "title2": "trò chuyện",
+        "desc": "Xem lại các cuộc trò chuyện và câu trả lời từ trợ lý ảo PawBot.",
+        "loading": "Đang tải lịch sử trò chuyện...",
+        "empty": "Bạn chưa có lịch sử trò chuyện nào.",
+        "empty_desc": "Hãy bắt đầu trò chuyện với PawBot để xem lịch sử được lưu tại đây.",
+        "error": "Không thể tải lịch sử trò chuyện.",
+        "delete": "Xóa",
+        "delete_confirm": "Bạn có chắc chắn muốn xóa cuộc trò chuyện này không?",
+        "delete_success": "Đã xóa cuộc trò chuyện thành công.",
+        "user": "Bạn",
+        "pawbot": "PawBot",
+        "start_chat": "Trò chuyện với PawBot"
       },
       "auth": {
         "login": "Đăng nhập",
@@ -322,7 +356,9 @@ const resources = {
         "ranking_3": "#3 Khá phù hợp",
         "origin": "Xuất xứ",
         "life": "Tuổi thọ",
-        "behavior": "Hành vi"
+        "behavior": "Hành vi",
+        "temperament": "Tính cách",
+        "care_req": "Chăm sóc"
       }
     }
   }

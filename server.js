@@ -6,7 +6,7 @@ const cors = require('cors');
 const multer = require('multer');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const verifyToken = require('./middleware/authMiddleware');
+const { verifyToken, optionalVerifyToken } = require('./middleware/authMiddleware');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -151,6 +151,82 @@ app.get('/api/breeds', async (req, res) => {
     } catch (error) {
         console.error('Error fetching breeds:', error);
         res.status(500).json({ error: 'Failed to fetch breeds' });
+    }
+});
+
+// --- Smart Search Route ---
+app.post('/api/breeds/search', async (req, res) => {
+    try {
+        const { query } = req.body;
+        if (!query) return res.status(400).json({ error: 'Query is required' });
+        
+        if (!pool) return res.status(500).json({ error: 'Database not initialized' });
+        
+        // Fetch all breeds to provide context to the AI
+        const [breeds] = await pool.query('SELECT name FROM breeds');
+        
+        const GROQ_API_KEY = process.env.GROQ_API_KEY;
+        if (!GROQ_API_KEY) {
+            // Fallback to simple LIKE search if no API key
+            const [rows] = await pool.query('SELECT * FROM breeds WHERE name LIKE ? OR behavior_traits LIKE ?', [`%${query}%`, `%${query}%`]);
+            return res.json(rows);
+        }
+        
+        const breedNames = breeds.map(b => b.name).join(', ');
+        
+        const systemPrompt = `You are an AI dog expert matching search queries to a database. 
+Available breeds: ${breedNames}.
+User Query: "${query}"
+Task: Return ONLY a valid JSON array of strings containing the exact breed names from the available list that best match the user's query.
+Do NOT include any markdown (no \`\`\`json), no explanation, and no <think> tags. Just the raw JSON array. Example: ["Golden Retriever", "Beagle"]`;
+
+        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${GROQ_API_KEY}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: "qwen/qwen3.6-27b",
+                messages: [
+                    { role: "user", content: systemPrompt }
+                ],
+                temperature: 0.1
+            })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error?.message || 'Groq API Error');
+        
+        let aiText = data.choices?.[0]?.message?.content || '[]';
+        aiText = aiText.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+        aiText = aiText.replace(/```json/gi, '').replace(/```/g, '').trim();
+        
+        let matchedNames = [];
+        try {
+            // Extract array if there's surrounding text
+            const match = aiText.match(/\[[\s\S]*\]/);
+            const jsonStr = match ? match[0] : aiText;
+            matchedNames = JSON.parse(jsonStr);
+        } catch(e) {
+            console.error("AI didn't return valid JSON. Text was:", aiText);
+            // Fallback: Safe DB search using only 'name'
+            const [rows] = await pool.query('SELECT * FROM breeds WHERE name LIKE ?', [`%${query}%`]);
+            return res.json(rows);
+        }
+        
+        if (!Array.isArray(matchedNames) || matchedNames.length === 0) {
+            return res.json([]);
+        }
+        
+        // Fetch full details for the matched breeds
+        const placeholders = matchedNames.map(() => '?').join(',');
+        const [matchedBreeds] = await pool.query(`SELECT * FROM breeds WHERE name IN (${placeholders})`, matchedNames);
+        
+        res.json(matchedBreeds);
+    } catch (error) {
+        console.error('Smart Search Error:', error);
+        res.status(500).json({ error: 'Smart search failed' });
     }
 });
 
@@ -565,7 +641,7 @@ app.post('/api/recommendations', verifyToken, async (req, res) => {
 // --- AI Endpoints (Groq API - Free and Extremely Fast) ---
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 
-app.post('/api/chat', upload.single('image'), async (req, res) => {
+app.post('/api/chat', optionalVerifyToken, upload.single('image'), async (req, res) => {
     try {
         const { message, language } = req.body;
         const file = req.file;
@@ -573,6 +649,7 @@ app.post('/api/chat', upload.single('image'), async (req, res) => {
         if (!message && !file) return res.status(400).json({ error: 'Message or image is required' });
 
         const langText = language === 'vi' ? 'in Vietnamese (Tiếng Việt)' : 'in English';
+        let reply = '';
 
         if (file) {
             // Multimodal Request -> Use Gemini
@@ -610,8 +687,7 @@ app.post('/api/chat', upload.single('image'), async (req, res) => {
                 throw new Error(`Gemini API error: ${JSON.stringify(data)}`);
             }
 
-            const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Woof! I'm happy to help.";
-            return res.json({ reply });
+            reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Woof! I'm happy to help.";
 
         } else {
             // Text-only Request -> Use Groq
@@ -624,9 +700,9 @@ app.post('/api/chat', upload.single('image'), async (req, res) => {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    model: "qwen/qwen3.6-27b",
+                    model: "llama-3.3-70b-versatile",
                     messages: [
-                        { role: "system", content: `You are PawBot, a helpful AI assistant for a dog-lover website. Answer directly and get straight to the point without unnecessary conversational filler. Keep your answers extremely concise, ideally under 4-5 sentences or a very short bulleted list. Limit your response to a maximum of 150 words. You MUST use ${langText} for your answer. If answering in Vietnamese, DO NOT use any Chinese characters (Hanzi), use ONLY the standard Vietnamese alphabet.` },
+                        { role: "system", content: `You are PawBot, a helpful AI assistant for a dog-lover website. Answer directly and get straight to the point without unnecessary conversational filler. You MUST use ${langText} for your answer. If answering in Vietnamese, DO NOT use any Chinese characters (Hanzi), use ONLY the standard Vietnamese alphabet.` },
                         { role: "user", content: message }
                     ]
                 })
@@ -636,13 +712,68 @@ app.post('/api/chat', upload.single('image'), async (req, res) => {
             if (!response.ok) {
                 throw new Error(`Groq API error: ${data.error?.message || JSON.stringify(data)}`);
             }
-            let reply = data.choices?.[0]?.message?.content || "Woof! I'm happy to help.";
-            reply = reply.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
-            return res.json({ reply });
+            reply = data.choices?.[0]?.message?.content || "Woof! I'm happy to help.";
         }
+
+        // Save chat history for logged-in users
+        if (req.user && req.user.id && pool) {
+            try {
+                const userQuery = file 
+                    ? (message ? `[Image] ${message}` : '[Image uploaded]') 
+                    : message;
+                await pool.query(
+                    'INSERT INTO ai_chat_history (user_id, user_query, bot_response) VALUES (?, ?, ?)',
+                    [req.user.id, userQuery, reply]
+                );
+            } catch (dbErr) {
+                console.error('Error saving chat history:', dbErr);
+            }
+        }
+
+        return res.json({ reply });
     } catch (error) {
         console.error('Error in /api/chat:', error);
         res.status(500).json({ error: 'Failed to get AI response' });
+    }
+});
+
+// --- Chat History Protected Endpoints ---
+
+app.get('/api/chat/history', verifyToken, async (req, res) => {
+    try {
+        if (!pool) return res.status(500).json({ error: 'Database not initialized' });
+        const [rows] = await pool.query(
+            `SELECT id, user_query AS userQuery, bot_response AS botResponse, timestamp 
+             FROM ai_chat_history 
+             WHERE user_id = ? 
+             ORDER BY timestamp DESC, id DESC 
+             LIMIT 50`,
+            [req.user.id]
+        );
+        res.json({ history: rows });
+    } catch (error) {
+        console.error('Error fetching chat history:', error);
+        res.status(500).json({ error: 'Failed to fetch chat history' });
+    }
+});
+
+app.delete('/api/chat/history/:id', verifyToken, async (req, res) => {
+    try {
+        if (!pool) return res.status(500).json({ error: 'Database not initialized' });
+        const historyId = req.params.id;
+        const [result] = await pool.query(
+            'DELETE FROM ai_chat_history WHERE id = ? AND user_id = ?',
+            [historyId, req.user.id]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: 'Chat history record not found or unauthorized' });
+        }
+
+        res.json({ message: 'Chat history deleted successfully' });
+    } catch (error) {
+        console.error('Error deleting chat history record:', error);
+        res.status(500).json({ error: 'Failed to delete chat history' });
     }
 });
 
