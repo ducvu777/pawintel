@@ -52,6 +52,7 @@ const Navbar = () => {
                 <li><Link to="/vet" className={location.pathname === '/vet' ? 'active' : ''}>{t('nav.vet')}</Link></li>
                 {isLoggedIn && <li><Link to="/my-dogs" className={location.pathname === '/my-dogs' ? 'active' : ''}>{t('nav.my_dogs')}</Link></li>}
                 {isLoggedIn && <li><Link to="/recommendation" className={location.pathname === '/recommendation' ? 'active' : ''}>{t('nav.recommendation')}</Link></li>}
+                {isLoggedIn && <li><Link to="/nutrition" className={location.pathname === '/nutrition' ? 'active' : ''}>{i18n.language === 'vi' ? 'Dinh Dưỡng' : 'Nutrition Plan'}</Link></li>}
                 {isLoggedIn && <li><Link to="/chat-history" className={location.pathname === '/chat-history' ? 'active' : ''}>{t('nav.chat_history')}</Link></li>}
             </ul>
             <div className="auth-buttons" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>

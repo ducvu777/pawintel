@@ -9,6 +9,7 @@ import Auth from './pages/Auth';
 import MyDogs from './pages/MyDogs';
 import Recommendation from './pages/Recommendation';
 import ChatHistory from './pages/ChatHistory';
+import Nutrition from './pages/Nutrition';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/my-dogs" element={<MyDogs />} />
           <Route path="/recommendation" element={<Recommendation />} />
           <Route path="/chat-history" element={<ChatHistory />} />
+          <Route path="/nutrition" element={<Nutrition />} />
         </Routes>
       </main>
       <Chatbot />
